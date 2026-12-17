@@ -62,14 +62,5 @@
     </div>
     <a href="#top">Back to top ↑</a>
   </main>
-  <script>
-    // A file opened directly from Downloads cannot send YouTube a web referrer.
-    if (location.protocol === "file:") {
-      const video = document.querySelector(".film iframe");
-      const note = document.createElement("p");
-      note.textContent = "Local preview • Watch on YouTube below. The embedded player appears on the hosted site.";
-      video.replaceWith(note);
-    }
-  </script>
 </body>
 </html>
