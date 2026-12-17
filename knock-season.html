@@ -19,10 +19,17 @@ article,aside{background:#fffefa;padding:24px;border:1px solid #dedfd4;border-ra
 aside{background:#e6ecda}aside p{margin:10px 0 20px}#choices{display:grid;gap:10px;margin-top:18px}#choices button:first-child{border-left:5px solid #df8647}#choices button:nth-child(2){border-left:5px solid #348771}#choices button:nth-child(3){border-left:5px solid #cfaf59}
 #note{border-top:1px solid #b1bfa6;padding-top:16px}footer{font-size:14px;margin:16px 0;color:#51645d}
 @media(max-width:650px){section{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}article,aside,.score{padding:17px}main{margin:14px auto}.line{font-size:14px}}
-#choices button:first-child:last-child{background:#153e36;color:white}#note,#info{white-space:pre-line}article,aside{min-width:0}#choices button{width:100%}summary{cursor:pointer}details{margin-top:18px}textarea{width:100%;font:inherit;padding:10px;border-radius:10px;margin-top:8px}</style>
+#choices button:first-child:last-child{background:#153e36;color:white}#note,#info{white-space:pre-line}article,aside{min-width:0}#choices button{width:100%}summary{cursor:pointer}details{margin-top:18px}textarea{width:100%;font:inherit;padding:10px;border-radius:10px;margin-top:8px}nav{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:18px;font-size:15px;font-weight:600}
+nav a{color:inherit;text-underline-offset:4px}
+</style>
 </head>
 <body>
 <main>
+<nav aria-label="Main">
+  <a href="index.html">Home</a>
+  <a href="index.html#resume">Résumé</a>
+  <a href="scratch.html">Basketball</a>
+</nav>
 <header><div><small>Fresno, CA / Summer sales</small><h1>Knock Season</h1></div><button id="reset">Restart</button></header>
 <div class="score">
 <div class="line"><small id="day"></small><span id="rank">Rookie</span></div>
