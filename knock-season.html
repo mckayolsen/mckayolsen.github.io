@@ -52,7 +52,7 @@ const deck=[
 ["I’m worried about getting locked in.","Let’s check the term, renewal and cancellation language together.","You’ll probably want to keep the service anyway.","Should we compare the monthly price first?","Show the written terms before discussing a commitment."],
 ["I just need time. Please don’t follow up.","Of course. I’ll leave it with you. Have a good day.","Would a quick text be easier?","Could I check back next month instead?","A clear no ends the conversation. Respecting it is a successful rep."],
 ["We both want to see the total for a year.","Let’s add the initial charge and every scheduled payment for the year.","Here’s the recurring rate. Just multiply it by twelve.","The first treatment is the biggest expense.","Use the actual schedule. A monthly figure alone can leave out fees."],
-["We’re both home Saturday. Can you stop by?","Sure. What time works for both of you?","I’ll swing by sometime in the afternoon.","I can sign you up now and explain it Saturday.","Confirm a time when invited. A meeting and a sale are separate decisions."],
+["Saturday afternoon works. Can you stop by then?","Sure. What time that afternoon works best?","I’ll swing by sometime in the afternoon.","I can sign you up now and explain it Saturday.","Confirm a time when invited. A meeting and a sale are separate decisions."],
 ["Just the card, thanks.","You got it. My number’s on there. Have a great day.","Can I quickly show you the packages too?","I’ll stop by later to see what you thought.","Leave when they ask. Don’t turn a card request into another pitch."],
 ["Can you write down exactly what’s included?","Yes. I’ll list covered pests, exclusions and visits from the plan.","I’ll put the plan name on the card.","Let me walk you through it verbally instead.","Match their request with a written answer they can check later."],
 ["We already have someone.","What’s working well with your current service?","Would you switch if we charged less?","When can I put you on our schedule?","Find out what they value before suggesting a change."],
@@ -74,9 +74,20 @@ const deck=[
 ["Who are you with again?","Let me show you my company ID and how to verify it.","I’m the guy covering this neighborhood.","You’ve probably seen our trucks.","Give verifiable identification. Familiarity is no substitute for it."],
 ["Can I call the office first?","Of course. You can use the number on the company website.","I can answer anything they can.","Let’s get you scheduled while you call.","Make independent verification easy."],
 ["Could you send me a quote?","Sure. How would you like to receive it?","I’ll add you to our weekly email list.","What time should I call you tomorrow?","Ask for their preferred channel and limit contact to the request."],
-["Email only, please. No calls.","Absolutely. I’ll email just the quote and won’t call.","Can I have a backup number anyway?","I’ll text to confirm delivery.","Use only the channel and purpose they agreed to."]
+["Email only, please. No calls.","Absolutely. I’ll email just the quote and won’t call.","Can I have a backup number anyway?","I’ll text to confirm delivery.","Use only the channel and purpose they agreed to."],
+["I don’t make decisions at the door.","I understand. Would you like written details, or should I let you go?","What if I could lower the price today?","Can I put you down for a tentative appointment?","Respect their rule and give them a way to end the conversation."],
+["I work nights. I can’t do morning visits.","What time window would work for you?","I’ll mark you down for the first stop.","Could you leave a key with a neighbor?","Learn their schedule before offering a time."],
+["I’m only interested if you cover wasps.","Let’s check which wasp services are included and what’s excluded.","Most plans cover those.","Let’s pick a day for the first visit.","Check the specific pest and service before asking for a booking."],
+["I only want a one-time visit.","Would you like me to check our one-time options?","How about quarterly instead?","We can decide on the term after the visit.","Start with the service frequency they requested."],
+["What happens if the ants return next week?","Let’s see whether that visit includes a callback and what it costs.","Just call and we’ll come back free.","That’s why I always sell a subscription.","Verify the callback terms for the exact service."],
+["I don’t want anyone inside my house.","Understood. Would you like to hear about exterior-only options?","Could we just look in the kitchen?","Our technician can decide when they arrive.","Treat a limit on access as firm."],
+["Even the garage is off limits.","I’ll note that too and confirm what can be done outside.","The garage usually counts as exterior.","Can you leave it open just in case?","Repeat the boundary and document it."],
+["I won’t sign up for automatic payments.","Let’s check what other payment methods are available.","You can probably disable it later.","Can we start with your card on file?","Check payment options before requesting billing details."],
+["Can I pay by check after each visit?","I’ll verify both the payment method and when payment is due.","A check should be fine.","Let’s assume so unless the office calls.","Confirm both parts of the request."],
+["Our HOA already treats the neighborhood.","Do you know whether they cover individual yards or just common areas?","Then you probably need our indoor plan.","HOAs rarely do a thorough job.","Clarify the scope of existing coverage before recommending more."],
+["They cover the lawn, but I’m unsure about the patio.","Would you like to check with them first so you don’t pay twice?","I’d add the patio today anyway.","I’ll assume the patio is excluded.","Avoid duplicating coverage when the homeowner is unsure."]
 ];
-const pairs=[[0,3],[1,5],[2,7],[9,10],[11,12],[13,14],[15,16],[17,18],[19,20],[21,22],[23,24],[25,26],[27,28],[0,4],[1,6],[2,8]];
+const pairs=[[0,3],[1,5],[2,7],[9,10],[11,12],[13,14],[15,16],[17,18],[19,20],[21,22],[23,24],[25,26],[27,28],[29,4],[30,6],[31,8],[32,33],[34,35],[36,37],[38,39]];
 const $=id=>document.getElementById(id),money=n=>'$'+n.toLocaleString('en-US');
 function shuffle(a){
  a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
@@ -84,7 +95,7 @@ function shuffle(a){
 let week,sales,team,overrides,energy,doors,hits,misses,queue,round,plan,points,leader;
 function start(){
  week=sales=team=overrides=doors=hits=0;energy=100;leader=false;misses=[];
- queue=[...shuffle(pairs.slice(0,3)),...shuffle(pairs.slice(3,13)),...shuffle(pairs.slice(13)),...shuffle(pairs.slice(3,13)).slice(0,4)];
+ queue=shuffle(pairs);
  $('note').textContent='Each week has two practice turns. Say your answer aloud or use the optional ungraded text box. The game scores your first selection. You can retry mistakes.';
  morning();
 }
