@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clovis East Basketball | McKay Olsen</title>
+  <link rel="stylesheet" href="css/basketball.css">
+</head>
+<body id="top">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#resume">Résumé</a>
+    <a href="knock-season.html">Knock Season</a>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <div class="story">
+        <strong>McKay Olsen · #24</strong>
+        <h1>Clovis East Basketball</h1>
+        <p>I was a captain on the Clovis East basketball team for two years. My favorite part of high school basketball was our playoff run senior year, especially beating Bullard and Branham.</p>
+        <a href="#highlights">Watch my highlights ↓</a>
+      </div>
+      <img src="images/court-photo.webp" width="636" height="796" alt="McKay Olsen wearing number 24 for Clovis East on the basketball court">
+    </div>
+
+    <div class="film" id="highlights">
+      <h2>My high school highlights</h2>
+      <iframe title="McKay Olsen basketball highlights" src="https://www.youtube.com/embed/u5c7hDONXXM" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <a href="https://youtu.be/u5c7hDONXXM">Watch on YouTube</a>
+    </div>
+
+    <div class="skills">
+      <h2>My favorite NBA players</h2>
+      <ol>
+        <li>LeBron James
+          <ul><li>Watch how he finds an open teammate when a second defender steps in.</li></ul>
+        </li>
+        <li>Luka Dončić
+          <ul><li>Watch how he slows down after a screen to keep his defender behind him.</li></ul>
+        </li>
+        <li>Jayson Tatum
+          <ul><li>Watch how he uses a side step to create space for a three.</li></ul>
+        </li>
+      </ol>
+    </div>
+
+    <div id="stats">
+      <h2>Stephen Curry’s three-point shots</h2>
+      <p>Where does Curry take the most threes? Explore the shot chart below.</p>
+      <iframe title="Stephen Curry three-point shot chart" src="https://public.tableau.com/views/3-PointerShotCharts/StephCurry?:embed=yes&amp;:showVizHome=no&amp;:tabs=no&amp;:toolbar=yes"></iframe>
+      <a href="https://public.tableau.com/app/profile/ryansoares/viz/3-PointerShotCharts/StephCurry">Open on Tableau Public</a>
+    </div>
+    <a href="#top">Back to top ↑</a>
+  </main>
+  <script>
+    // A file opened directly from Downloads cannot send YouTube a web referrer.
+    if (location.protocol === "file:") {
+      const video = document.querySelector(".film iframe");
+      const note = document.createElement("p");
+      note.textContent = "Local preview • Watch on YouTube below. The embedded player appears on the hosted site.";
+      video.replaceWith(note);
+    }
+  </script>
+</body>
+</html>

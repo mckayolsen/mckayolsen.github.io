@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  background-color: #faf8f1;
+  color: #112840;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+nav {
+  background-color: #112840;
+  padding: 18px 4%;
+  text-align: center;
+}
+a { color: #993813; font-weight: bold; }
+nav a { color: white; margin: 0 8px; }
+main { width: 90%; max-width: 1050px; margin: 36px auto; }
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+}
+.story { position: relative; max-width: 520px; }
+strong { color: #993813; }
+h1 { font-size: clamp(40px, 6vw, 76px); line-height: 1; margin: 16px 0; }
+img { width: 38%; height: auto; border-radius: 12px; }
+.skills, .film, #stats { margin: 38px 0; border-top: 2px solid #c84d26; }
+iframe { display: block; width: 100%; border: 0; }
+.film iframe { aspect-ratio: 16 / 9; max-width: 820px; }
+#stats iframe { height: 920px; background: white; }
+@media (max-width: 700px) {
+  .intro { flex-direction: column; }
+  img { width: 100%; max-width: 420px; margin-top: 24px; }
+  nav a { margin: 0 4px; font-size: 16px; }
+}
+
+.film iframe { margin-bottom: 12px; background: #112840; }
+h2 { line-height: 1.2; }
+ol > li { font-weight: bold; margin-bottom: 16px; }
+ul > li { font-weight: normal; }
